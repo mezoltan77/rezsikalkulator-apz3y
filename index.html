@@ -70,7 +70,7 @@ function renderDiag(){
   const nowY=new Date().getFullYear(); const comp=years.filter(y=>y>=2022&&y<nowY); const avgVals=comp.map(y=>cum(y,k,11,"fogy")).filter(v=>v!=null); const avg=avgVals.length?avgVals.reduce((a,b)=>a+b,0)/avgVals.length:null; const avgTxt=avg!=null?' <small>átlag '+comp[0]+'–'+comp[comp.length-1]+': '+fmt(Math.round(avg*10)/10,unit)+'</small>':'';
   h+='<div class="frame"><h2>'+name+' ('+unit+')'+avgTxt+'</h2><div class="bars">';
   vals.forEach((v,i)=>{const p=v?Math.round(v/max*100):0;
-   const prev=i>0?vals[i-1]:null; const col=(v&&prev)?(v<prev?"#22c55e":(v>prev?"#ef4444":"")):"";
+   const prev=i>0?vals[i-1]:null; const col=(v&&prev)?(v<prev?"#22c55e":(v>prev?"#fb923c":"")):"";
    h+='<div class="bar"><span'+(col?' style="color:'+col+';font-weight:700"':'')+'>'+(v?fmt(v):"–")+'</span><i style="height:'+p+'%;background:'+color+'"></i><em>'+years[i]+(i===years.length-1?"*":"")+'</em></div>';});
   h+='</div></div>';});
  h+='<div class="note">* Az utolsó év még nem teljes. 2021 részleges év.</div>';
@@ -81,7 +81,7 @@ function renderDiag(){
   const nowY=new Date().getFullYear(); const comp=years.filter(y=>y>=2022&&y<nowY); const compF=comp.reduce((a,y)=>a+(cum(y,k,11,"fogy")||0),0); const compC=comp.reduce((a,y)=>a+(cum(y,k,11,"koltseg")||0),0); const avg=(compF&&compC)?compC/compF:null; const avgTxt=avg!=null?' <small>átlag '+comp[0]+'–'+comp[comp.length-1]+': '+avg.toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2})+' Ft/'+unit+'</small>':'';
   h+='<div class="frame"><h2>'+name+' fajlagos ár (Ft/'+unit+')'+avgTxt+'</h2><div class="bars">';
   vals.forEach((v,i)=>{const p=v?Math.round(v/max*100):0;
-   const prev=i>0?vals[i-1]:null; const col=(v&&prev)?(v<prev?"#22c55e":(v>prev?"#ef4444":"")):"";
+   const prev=i>0?vals[i-1]:null; const col=(v&&prev)?(v<prev?"#22c55e":(v>prev?"#fb923c":"")):"";
    h+='<div class="bar"><span'+(col?' style="color:'+col+';font-weight:700"':'')+'>'+(v?v.toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2}):"–")+'</span><i style="height:'+p+'%;background:'+color+'"></i><em>'+years[i]+(i===years.length-1?"*":"")+'</em></div>';});
   h+='</div></div>';});
  h+='<div class="note">* Az utolsó év még nem teljes, a fajlagos ár változhat. 2021 részleges év.</div>';
