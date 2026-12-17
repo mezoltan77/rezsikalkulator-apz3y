@@ -67,7 +67,8 @@ function renderDiag(){
   const max=Math.max(...vals.filter(v=>v!=null&&v>0));
   h+='<div class="frame"><h2>'+name+' ('+unit+')</h2><div class="bars">';
   vals.forEach((v,i)=>{const p=v?Math.round(v/max*100):0;
-   h+='<div class="bar"><span>'+(v?fmt(v):"–")+'</span><i style="height:'+p+'%;background:'+color+'"></i><em>'+years[i]+(i===years.length-1?"*":"")+'</em></div>';});
+   const prev=i>0?vals[i-1]:null; const col=(v&&prev)?(v<prev?"#22c55e":(v>prev?"#ef4444":"")):"";
+   h+='<div class="bar"><span'+(col?' style="color:'+col+';font-weight:700"':'')+'>'+(v?fmt(v):"–")+'</span><i style="height:'+p+'%;background:'+color+'"></i><em>'+years[i]+(i===years.length-1?"*":"")+'</em></div>';});
   h+='</div></div>';});
  h+='<div class="note">* Az utolsó év még nem teljes. 2021 részleges év.</div>';
  document.getElementById("v-diag").innerHTML=h;
