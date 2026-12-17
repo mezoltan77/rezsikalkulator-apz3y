@@ -36,7 +36,7 @@ function renderFo(){
  UTIL.forEach(([k,name,unit])=>{
   const d=DATA[year][k][month];
   if(d.koltseg!=null){total+=d.koltseg;anyT=true}
-  const cf=cum(year,k,month,"fogy"),ck=cum(year,k,month,"koltseg");
+  const cf=cum(year,k,11,"fogy"),ck=cum(year,k,11,"koltseg");
   if(ck!=null)cumTotal+=ck;
   h+='<div class="frame"><h2>'+name+(k==="viz"?' <small>(tájékoztató)</small>':(d.datum?' <small>(leolvasás: '+d.datum+')</small>':''))+'</h2>';
   if(k!=="viz"||d.ora!=null)h+='<div class="row"><span>Óraállás</span><span>'+fmt(d.ora,unit)+'</span></div>';
@@ -44,9 +44,9 @@ function renderFo(){
   h+='<div class="row"><span>Költség</span><span>'+fmt(d.koltseg,"Ft")+'</span></div>';
   const af=cum(year,k,11,"fogy"),ak=cum(year,k,11,"koltseg"); const unitPrice=(af&&ak)?ak/af:null;
   h+='<div class="row"><span>Fajlagos ár ('+year+')</span><span>'+(unitPrice!=null?unitPrice.toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2})+" Ft/"+unit:"–")+'</span></div>';
-  h+='<div class="row cum"><span>Éves göngyölített</span><b>'+(cf!=null?fmt(cf,unit)+" · ":"")+fmt(ck,"Ft")+'</b></div></div>';});
+  h+='<div class="row cum"><span>Éves fogyasztás</span><b>'+(cf!=null?fmt(cf,unit)+" · ":"")+fmt(ck,"Ft")+'</b></div></div>';});
  h+='<div class="row"><span>Havi rezsi összesen</span><b>'+(anyT?fmt(total,"Ft"):"–")+'</b></div>';
- h+='<div class="row"><span>Éves rezsi göngyölített</span><b>'+fmt(cumTotal,"Ft")+'</b></div>';
+ h+='<div class="row"><span>Éves rezsi</span><b>'+fmt(cumTotal,"Ft")+'</b></div>';
  document.getElementById("v-fo").innerHTML=h;
  document.getElementById("year").onchange=e=>{year=+e.target.value;renderFo();renderEv()};
  document.getElementById("month").onchange=e=>{month=+e.target.value;renderFo()};
