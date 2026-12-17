@@ -42,6 +42,8 @@ function renderFo(){
   if(k!=="viz"||d.ora!=null)h+='<div class="row"><span>Óraállás</span><span>'+fmt(d.ora,unit)+'</span></div>';
   if(k!=="viz"||d.fogy!=null)h+='<div class="row"><span>Fogyasztás</span><span>'+fmt(d.fogy,unit)+'</span></div>';
   h+='<div class="row"><span>Költség</span><span>'+fmt(d.koltseg,"Ft")+'</span></div>';
+  const af=cum(year,k,11,"fogy"),ak=cum(year,k,11,"koltseg"); const unitPrice=(af&&ak)?ak/af:null;
+  h+='<div class="row"><span>Fajlagos ár ('+year+')</span><span>'+(unitPrice!=null?unitPrice.toLocaleString("hu-HU",{minimumFractionDigits:2,maximumFractionDigits:2})+" Ft/"+unit:"–")+'</span></div>';
   h+='<div class="row cum"><span>Éves göngyölített</span><b>'+(cf!=null?fmt(cf,unit)+" · ":"")+fmt(ck,"Ft")+'</b></div></div>';});
  h+='<div class="row"><span>Havi rezsi összesen</span><b>'+(anyT?fmt(total,"Ft"):"–")+'</b></div>';
  h+='<div class="row"><span>Éves rezsi göngyölített</span><b>'+fmt(cumTotal,"Ft")+'</b></div>';
