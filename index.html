@@ -26,7 +26,7 @@ const DATA={"2021": {"gaz": [{"datum": "01.25.", "ora": null, "fogy": null, "kol
 const MONTHS=["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
 const UTIL=[["gaz","GÁZ","m³","#3b82f6"],["villany","VILLANY","kWh","#f59e0b"],["viz","VÍZ","m³","#10b981"]];
 const years=Object.keys(DATA).map(Number).sort();
-let year=years[years.length-1], month=10;
+let year=years[years.length-1], month=11;
 while(month>0 && UTIL.every(([k])=>DATA[year][k][month].ora==null&&DATA[year][k][month].koltseg==null)) month--;
 const fmt=(v,u)=>v==null?"–":v.toLocaleString("hu-HU")+(u?" "+u:"");
 function cum(y,k,upto,field){let s=0,any=false;for(let i=0;i<=upto;i++){const v=DATA[y][k][i][field];if(v!=null){s+=v;any=true}}return any?s:null}
